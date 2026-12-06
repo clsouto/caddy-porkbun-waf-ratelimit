@@ -39,7 +39,7 @@ jobs:
         id: upstream
         run: |
           set -euo pipefail
-          digest() { docker buildx imagetools inspect "$1" | awk '/^Digest:/ { print $2; exit }'; }
+          digest() { docker buildx imagetools inspect "$1" | awk '/^Digest:/ && !d { d = $2 } END { print d }'; }
           gomod() { curl -fsSL "https://proxy.golang.org/$1/@latest" | jq -r '.Version // empty'; }
 
           builder=$(digest caddy:builder)
