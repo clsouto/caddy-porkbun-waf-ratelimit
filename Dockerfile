@@ -3,7 +3,7 @@ FROM caddy:builder AS builder
 # Plugin versions. The workflow pins these to the current upstream versions,
 # so a new upstream version changes the build arguments and busts the layer cache.
 ARG PORKBUN_VERSION=latest
-ARG CORAZA_REF=main
+ARG CORAZA_REF=latest
 ARG RATELIMIT_VERSION=latest
 
 RUN --mount=type=cache,target=/go/pkg/mod \

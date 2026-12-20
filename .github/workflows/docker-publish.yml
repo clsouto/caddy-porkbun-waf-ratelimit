@@ -45,7 +45,8 @@ jobs:
           builder=$(digest caddy:builder)
           base=$(digest caddy:latest)
           porkbun=$(gomod github.com/caddy-dns/porkbun)
-          coraza=$(git ls-remote https://github.com/corazawaf/coraza-caddy refs/heads/main | cut -f1)
+          # Coraza: the newest tagged release, not main (untested commits would reach the WAF unseen).
+          coraza=$(gomod github.com/corazawaf/coraza-caddy/v2)
           ratelimit=$(gomod github.com/mholt/caddy-ratelimit)
 
           for v in builder base porkbun coraza ratelimit; do

@@ -2,7 +2,10 @@
 
 Caddy built with the [Porkbun DNS plugin](https://github.com/caddy-dns/porkbun), the [Coraza WAF](https://github.com/corazawaf/coraza-caddy) and the [rate limit module](https://github.com/mholt/caddy-ratelimit), published as a Docker image.
 
-Coraza is built from the latest commit on `main` on purpose, because its releases are slow to pick up rule updates.
+Coraza is built from its newest tagged release, not from `main`: the image goes to production
+unattended, and a release has been tested where a `main` commit has not. The catch: releases bundle
+the Core Rule Set of their day and come every one to two months (v2.7.1, December 2026, ships CRS
+4.31.0), so new rules wait for the next release.
 
 ## Image
 
