@@ -10,7 +10,7 @@ the Core Rule Set of their day and come every one to two months (v2.7.1, Decembe
 ## Image
 
 ```
-ghcr.io/claudflare/caddy-porkbun-waf-ratelimit:latest
+ghcr.io/clsouto/caddy-porkbun-waf-ratelimit:latest
 ```
 
 Multi-arch: `linux/amd64`, `linux/arm64`.
@@ -39,7 +39,7 @@ From the [Caddy docs](https://caddyserver.com/docs/running#docker-compose), with
 ```yaml
 services:
   caddy:
-    image: ghcr.io/claudflare/caddy-porkbun-waf-ratelimit:latest
+    image: ghcr.io/clsouto/caddy-porkbun-waf-ratelimit:latest
     restart: unless-stopped
     ports:
       - "80:80"
